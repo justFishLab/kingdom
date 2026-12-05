@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #e8b84a;
+  --gold-deep: #b8862b;
+  --ink: #0a0806;
+  --parch: #f1e4c3;
+  --c-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none' stroke='%23e8b84a' stroke-width='1.5' stroke-linecap='round'%3E%3Cg transform='matrix%281 0 0 1 0 0%29'%3E%3Cpath d='M2 26V10Q2 2 10 2H26'/%3E%3Cpath d='M7 22V13Q7 7 13 7H22' opacity='.5'/%3E%3Ccircle cx='2.5' cy='2.5' r='2.2' fill='%23e8b84a' stroke='none'/%3E%3Cpath d='M12 12l3-3 3 3-3 3z' fill='%23e8b84a' stroke='none' opacity='.85'/%3E%3C/g%3E%3C/svg%3E");
+  --c-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none' stroke='%23e8b84a' stroke-width='1.5' stroke-linecap='round'%3E%3Cg transform='matrix%28-1 0 0 1 28 0%29'%3E%3Cpath d='M2 26V10Q2 2 10 2H26'/%3E%3Cpath d='M7 22V13Q7 7 13 7H22' opacity='.5'/%3E%3Ccircle cx='2.5' cy='2.5' r='2.2' fill='%23e8b84a' stroke='none'/%3E%3Cpath d='M12 12l3-3 3 3-3 3z' fill='%23e8b84a' stroke='none' opacity='.85'/%3E%3C/g%3E%3C/svg%3E");
+  --c-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none' stroke='%23e8b84a' stroke-width='1.5' stroke-linecap='round'%3E%3Cg transform='matrix%281 0 0 -1 0 28%29'%3E%3Cpath d='M2 26V10Q2 2 10 2H26'/%3E%3Cpath d='M7 22V13Q7 7 13 7H22' opacity='.5'/%3E%3Ccircle cx='2.5' cy='2.5' r='2.2' fill='%23e8b84a' stroke='none'/%3E%3Cpath d='M12 12l3-3 3 3-3 3z' fill='%23e8b84a' stroke='none' opacity='.85'/%3E%3C/g%3E%3C/svg%3E");
+  --c-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28' fill='none' stroke='%23e8b84a' stroke-width='1.5' stroke-linecap='round'%3E%3Cg transform='matrix%28-1 0 0 -1 28 28%29'%3E%3Cpath d='M2 26V10Q2 2 10 2H26'/%3E%3Cpath d='M7 22V13Q7 7 13 7H22' opacity='.5'/%3E%3Ccircle cx='2.5' cy='2.5' r='2.2' fill='%23e8b84a' stroke='none'/%3E%3Cpath d='M12 12l3-3 3 3-3 3z' fill='%23e8b84a' stroke='none' opacity='.85'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html {
+  color-scheme: dark;
+  font-size: 17px;
+}
+
+body {
+  font-family: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: lining-nums;
+  color: #eadfc5;
+  background-color: #0a0806;
+  background-image: url("/textures/grain.png"), linear-gradient(rgba(9, 7, 5, 0.86), rgba(9, 7, 5, 0.94)), url("/textures/stone.jpg");
+  background-size: 256px, auto, 560px;
+  background-attachment: scroll, fixed, fixed;
+  min-height: 100vh;
+}
+
+::selection { background: rgba(232, 184, 74, 0.35); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0d0a07; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#6b4a1a, #3d2a10); border-radius: 6px; border: 2px solid #0d0a07; }
+
+.h-title { font-family: "Grenze Gotisch Variable", Georgia, serif; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
+.label-caps { font-family: "Alegreya Sans", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; }
+.lead { font-family: "IM Fell English", Georgia, serif; font-size: 1.05em; line-height: 1.5; }
+.lead-ui { font-family: "Alegreya Sans", sans-serif; font-size: 1.08em; line-height: 1.45; }
+.gold-text { background: linear-gradient(180deg, #fff2c2 0%, #f0c050 45%, #b8862b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.divider-orn { height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 184, 74, 0.65), transparent); }
+
+/* ---------- panel: kulit berjahit dengan ornamen emas ---------- */
+.panel {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(201, 150, 60, 0.5);
+  background-color: #120d08;
+  background-image:
+    url("/textures/grain.png"),
+    linear-gradient(180deg, rgba(255, 226, 160, 0.08), rgba(255, 226, 160, 0) 36%),
+    linear-gradient(rgba(24, 16, 9, 0.6), rgba(14, 10, 6, 0.74)),
+    url("/textures/leather.jpg");
+  background-size: 256px, auto, auto, 340px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 226, 160, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 0 44px rgba(0, 0, 0, 0.4);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(232, 184, 74, 0.3);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  background-image: var(--c-tl), var(--c-tr), var(--c-bl), var(--c-br);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 26px 26px;
+  background-repeat: no-repeat;
+}
+.panel-velvet {
+  border-color: rgba(222, 170, 80, 0.62);
+  background-image:
+    url("/textures/grain.png"),
+    linear-gradient(180deg, rgba(255, 210, 220, 0.1), rgba(255, 210, 220, 0) 40%),
+    linear-gradient(rgba(26, 6, 16, 0.64), rgba(14, 3, 9, 0.76)),
+    url("/textures/velvet.jpg");
+  background-size: 256px, auto, auto, 256px;
+}
+.panel-stone {
+  background-image:
+    url("/textures/grain.png"),
+    linear-gradient(180deg, rgba(255, 240, 210, 0.08), rgba(255, 240, 210, 0) 40%),
+    linear-gradient(rgba(16, 13, 10, 0.5), rgba(10, 8, 6, 0.68)),
+    url("/textures/stone.jpg");
+  background-size: 256px, auto, auto, 420px;
+}
+.panel-linen {
+  background-image:
+    url("/textures/grain.png"),
+    linear-gradient(rgba(16, 12, 7, 0.62), rgba(10, 8, 5, 0.74)),
+    url("/textures/linen.jpg");
+  background-size: 256px, auto, 300px;
+}
+
+/* ---------- kertas perkamen bertinta ---------- */
+.note-parch {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid #8a6a3a;
+  color: #3a2812;
+  background-color: #d8c396;
+  background-image: url("/textures/grain.png"), linear-gradient(rgba(120, 80, 20, 0.1), rgba(90, 55, 10, 0.22)), url("/textures/parchment.jpg");
+  background-size: 256px, auto, 360px;
+  box-shadow: inset 0 0 22px rgba(90, 55, 10, 0.5), 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.note-parch b, .note-parch .ink-strong { color: #24160a; }
+.empty-linen {
+  border-radius: 10px;
+  border: 1px dashed rgba(201, 150, 60, 0.45);
+  background-image: url("/textures/grain.png"), linear-gradient(rgba(14, 10, 6, 0.66), rgba(10, 7, 4, 0.78)), url("/textures/linen.jpg");
+  background-size: 256px, auto, 280px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- kepala kartu berornamen ---------- */
+.card-head { position: relative; padding-bottom: 0.8rem; }
+.card-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 184, 74, 0), rgba(232, 184, 74, 0.7) 18%, rgba(232, 184, 74, 0.7) 82%, rgba(232, 184, 74, 0));
+}
+.card-head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #fff2b8, #c8912f);
+  border: 1px solid #5a3f10;
+  box-shadow: 0 0 8px rgba(232, 184, 74, 0.55);
+}
+
+/* ---------- bingkai halaman ---------- */
+.hero-frame {
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(232, 184, 74, 0.5), inset 0 0 0 6px rgba(0, 0, 0, 0.55), inset 0 0 0 7px rgba(232, 184, 74, 0.28);
+}
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: var(--c-tl), var(--c-tr), var(--c-bl), var(--c-br);
+  background-position: top left, top right, bottom left, bottom right;
+  background-size: 34px 34px;
+  background-repeat: no-repeat;
+}
+.hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/textures/grain.png");
+  background-size: 256px;
+  opacity: 0.55;
+}
+
+/* ---------- sidebar batu & HUD kayu ---------- */
+.sidebar {
+  background-image: url("/textures/grain.png"), linear-gradient(rgba(10, 8, 5, 0.84), rgba(8, 6, 4, 0.93)), url("/textures/stone.jpg");
+  background-size: 256px, auto, 420px;
+  border-right: 1px solid rgba(201, 150, 60, 0.35);
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.5), inset -1px 0 0 rgba(232, 184, 74, 0.15);
+}
+.hud {
+  background-image: url("/textures/grain.png"), linear-gradient(rgba(22, 13, 6, 0.55), rgba(10, 6, 3, 0.86)), url("/textures/wood.jpg");
+  background-size: 256px, auto, 300px;
+  border-bottom: 2px solid #5a3f1a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 210, 120, 0.22), inset 0 1px 0 rgba(255, 210, 120, 0.08);
+}
+.plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.18rem 0.65rem 0.18rem 0.3rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid rgba(214, 160, 70, 0.55);
+  background-image: url("/textures/grain.png"), linear-gradient(rgba(0, 0, 0, 0.45), rgba(24, 14, 6, 0.7)), url("/textures/leather.jpg");
+  background-size: 256px, auto, 220px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 150, 0.16), inset 0 -2px 4px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.nav-group { font-family: "Alegreya Sans", sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(232, 184, 74, 0.6); padding: 0.9rem 0.75rem 0.3rem; }
+.nav-item { position: relative; display: flex; align-items: center; gap: 0.65rem; border-radius: 10px; padding: 0.45rem 0.75rem; font-size: 0.86rem; color: rgba(241, 228, 195, 0.72); transition: background 0.15s, color 0.15s; }
+.nav-item:hover { background: rgba(255, 255, 255, 0.05); color: #f6e7bd; }
+.nav-item.active { color: #ffe9a8; background: linear-gradient(90deg, rgba(232, 184, 74, 0.22), rgba(232, 184, 74, 0.02)); box-shadow: inset 0 0 0 1px rgba(232, 184, 74, 0.3); }
+.nav-item.active::before { content: ""; position: absolute; left: -6px; top: 20%; bottom: 20%; width: 3px; border-radius: 3px; background: linear-gradient(#ffe9a3, #c8912f); box-shadow: 0 0 8px rgba(232, 184, 74, 0.7); }
+
+/* ---------- lambang berbingkai ---------- */
+.emblem { display: inline-grid; place-items: center; flex-shrink: 0; border-radius: 28%; color: #f0d391; background: radial-gradient(circle at 30% 22%, #43331d, #15100a 72%); border: 1px solid #8a6a2e; box-shadow: inset 0 0 0 2px #19120a, inset 0 0 0 3px rgba(224, 169, 60, 0.5), 0 3px 8px rgba(0, 0, 0, 0.55); }
+.emblem-red { background: radial-gradient(circle at 30% 22%, #5a2420, #1a0b09 72%); border-color: #9a3b32; }
+.emblem-blue { background: radial-gradient(circle at 30% 22%, #1f3b57, #0a121a 72%); border-color: #3a7aa8; }
+.emblem-green { background: radial-gradient(circle at 30% 22%, #26482a, #0c140c 72%); border-color: #4c9a52; }
+.emblem-purple { background: radial-gradient(circle at 30% 22%, #43285f, #130c1a 72%); border-color: #7a52b0; }
+
+/* ---------- meter dalam alur baja ---------- */
+.meter {
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(160, 130, 80, 0.6);
+  background-image: linear-gradient(rgba(6, 4, 2, 0.78), rgba(10, 7, 4, 0.66)), url("/textures/steel.jpg");
+  background-size: auto, 200px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 226, 160, 0.14);
+}
+.meter > div { height: 100%; border-radius: 5px; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, 0.18)), repeating-linear-gradient(90deg, transparent 0 9px, rgba(0, 0, 0, 0.3) 9px 10px); box-shadow: 0 0 8px currentColor; }
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-amber-100 transition disabled:cursor-not-allowed disabled:opacity-40;
+    background-image: url("/textures/grain.png"), linear-gradient(180deg, #4e3a20, #2a1d0f);
+    background-size: 256px, auto;
+    border: 1px solid #8a6830;
+    box-shadow: inset 0 1px 0 rgba(255, 225, 160, 0.2), inset 0 -2px 3px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+  .btn:hover:not(:disabled) { background-image: url("/textures/grain.png"), linear-gradient(180deg, #62492a, #34240f); border-color: #d4a23c; }
+  .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .btn-gold { @apply text-[#2a1a05]; background-image: url("/textures/grain.png"), linear-gradient(180deg, #ffe9a3, #e2a93c 55%, #b9801f); border-color: #ffe9a3; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
+  .btn-gold:hover:not(:disabled) { background-image: url("/textures/grain.png"), linear-gradient(180deg, #fff3c4, #f0bb4d 55%, #c98d26); border-color: #fff3c4; }
+  .btn-red { @apply text-red-100; background-image: url("/textures/grain.png"), linear-gradient(180deg, #6a2620, #3e1210); border-color: #a8473c; }
+  .btn-red:hover:not(:disabled) { background-image: url("/textures/grain.png"), linear-gradient(180deg, #84312a, #4f1814); border-color: #e0685a; }
+  .btn-green { @apply text-emerald-100; background-image: url("/textures/grain.png"), linear-gradient(180deg, #24562f, #12301a); border-color: #3f9a55; }
+  .btn-green:hover:not(:disabled) { background-image: url("/textures/grain.png"), linear-gradient(180deg, #2f6c3c, #173a20); border-color: #62c47a; }
+  .btn-sm { @apply px-2.5 py-1 text-xs; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs text-amber-100/90;
+    border: 1px solid rgba(201, 150, 60, 0.45);
+    background-image: url("/textures/grain.png"), linear-gradient(rgba(0, 0, 0, 0.4), rgba(20, 12, 6, 0.55)), url("/textures/leather.jpg");
+    background-size: 256px, auto, 200px;
+    box-shadow: inset 0 1px 0 rgba(255, 220, 150, 0.1);
+  }
+  .input {
+    @apply rounded-lg px-2 py-1.5 text-sm text-amber-50 outline-none focus:border-amber-500;
+    border: 1px solid rgba(150, 110, 50, 0.7);
+    background-image: url("/textures/grain.png"), linear-gradient(rgba(10, 6, 3, 0.72), rgba(10, 6, 3, 0.84)), url("/textures/wood.jpg");
+    background-size: 256px, auto, 260px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+  }
+  .th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-amber-300/70; font-weight: 700; }
+  .td { @apply px-3 py-2 text-sm; }
+}
+
+/* ---------- adegan ---------- */
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }
+.scene-bg { animation: kenburns 30s ease-in-out infinite alternate; }
+@keyframes caretblink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.caret { animation: caretblink 0.9s steps(1) infinite; }
+@keyframes flick { 0%, 100% { opacity: 0.85; transform: scale(1); } 40% { opacity: 1; transform: scale(1.06); } 70% { opacity: 0.7; transform: scale(0.97); } }
+.flicker { animation: flick 2.6s ease-in-out infinite; }
+@keyframes beatin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.beat-in { animation: beatin 0.3s ease both; }
+.portrait { filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5)); }
+
+/* ---------- warga kota berjalan (SVG) ---------- */
+.fig-legA, .fig-armB { transform-box: fill-box; transform-origin: 50% 6%; animation: swing 0.52s ease-in-out infinite; }
+.fig-legB, .fig-armA { transform-box: fill-box; transform-origin: 50% 6%; animation: swing 0.52s ease-in-out infinite reverse; }
+.fig-bob { animation: bobfig 0.52s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(26deg); } 50% { transform: rotate(-26deg); } }
+@keyframes bobfig { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-1.6px); } 70% { transform: translateY(-0.7px); } }
+@keyframes drift { from { transform: translateX(-300px); } to { transform: translateX(1360px); } }
+.cloud { animation: drift linear infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.star { animation: twinkle 3.4s ease-in-out infinite; }
+@keyframes wav { 0%, 100% { transform: skewY(0deg); } 50% { transform: skewY(-7deg); } }
+.flag { transform-box: fill-box; transform-origin: left center; animation: wav 1.7s ease-in-out infinite; }
+@keyframes flow { to { stroke-dashoffset: -72; } }
+.water-flow { animation: flow 3.4s linear infinite; }
+@keyframes smokeup { 0% { transform: translateY(0) scale(0.7); opacity: 0.5; } 100% { transform: translateY(-34px) scale(1.7); opacity: 0; } }
+.smoke circle { animation: smokeup 4.5s ease-out infinite; }
+@keyframes pulseo { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.orb { animation: pulseo 2.4s ease-in-out infinite; }
+@keyframes bobble { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.boat { animation: bobble 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.wheel { transform-box: fill-box; transform-origin: center; animation: spinwheel 7s linear infinite; }
+@keyframes spinwheel { to { transform: rotate(360deg); } }

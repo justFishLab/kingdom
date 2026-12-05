@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+const base = process.env.TEST_URL || "http://localhost:3000";
+const post = (path, body, type = "application/json") => fetch(`${base}${path}`, { method: "POST", headers: { "content-type": type }, body });
+assert.equal((await fetch(`${base}/api/health`)).status, 200);
+assert.equal((await fetch(`${base}/api/game/load?id=invalid`)).status, 404);
+assert.equal((await post("/api/game/save", "{" )).status, 400);
+assert.equal((await post("/api/game/save", JSON.stringify({ id: "invalid", state: {} }))).status, 400);
+assert.equal((await post("/api/game/save", "\"" + "é".repeat(3_000_000) + "\"")).status, 413);
+const created = await post("/api/game/new", JSON.stringify({ kingdomName: "Uji API", culture: "constructor" }));
+assert.equal(created.status, 200); const { id } = await created.json();
+const loaded = await (await fetch(`${base}/api/game/load?id=${id}`)).json();
+assert.equal(loaded.ok, true); assert.equal(loaded.state.kingdoms.find(k => k.isPlayer).culture, "aurelian");
+assert.equal((await post("/api/game/save", JSON.stringify({ id, state: loaded.state }))).status, 200);
+const info = await (await fetch(`${base}/api/game/info?id=${id}`)).json();
+assert.equal(info.ok, true); assert.equal(info.name, "Uji API"); assert.equal(info.turn, 0);
+console.log("API OK: health, validasi ID/JSON/ukuran UTF-8, culture, create/load/save/info.");

@@ -1,0 +1,53 @@
+{
+  "name": "regnant-kingdom",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "tsx scripts/smoke.ts",
+    "assets": "node scripts/build-assets.mjs && node scripts/build-textures2.mjs",
+    "test:engine": "tsx --test tests/engine.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "test:api": "node tests/api.mjs"
+  },
+  "dependencies": {
+    "@dicebear/core": "^9.4.3",
+    "@dicebear/lorelei": "^9.4.2",
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource-variable/grenze-gotisch": "^5.3.0",
+    "@fontsource/alegreya-sans": "^5.3.0",
+    "@fontsource/im-fell-english": "^5.3.0",
+    "comlink": "^4.4.2",
+    "drizzle-orm": "0.45.2",
+    "graphology": "^0.26.0",
+    "graphology-metrics": "^2.4.2",
+    "graphology-types": "^0.24.8",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.88.0",
+    "mathjs": "^15.3.0",
+    "next": "16.4.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "xstate": "^5.33.4",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.4.6",
+    "playwright-core": "^1.65.2",
+    "postcss": "8.5.23",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.1.17",
+    "tsx": "^4.23.15",
+    "typescript": "5.9.3"
+  }
+}
